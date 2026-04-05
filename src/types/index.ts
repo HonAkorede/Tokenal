@@ -22,11 +22,11 @@ export interface TokenTransaction {
   tokenAddress: string;
   tokenSymbol: string;
   tokenName: string;
+  tokenLogo?: string;
   value: string;
   valueUsd: number;
   type: 'buy' | 'sell' | 'transfer';
-  gasUsed: string;
-  gasPrice: string;
+  chain?: string;
 }
 
 export interface WalletAnalysis {
@@ -54,6 +54,23 @@ export interface ChainBreakdown {
   valueUsd: number;
   tokenCount: number;
   color: string;
+}
+
+export interface TokenHistoryEntry {
+  tokenAddress: string;
+  symbol: string;
+  name: string;
+  logo?: string;
+  chain: string;
+  status: 'holding' | 'exited';
+  firstBuy: number;        // timestamp ms
+  lastActivity: number;    // timestamp ms
+  holdDays: number;        // total days held
+  buyCount: number;
+  sellCount: number;
+  totalBoughtUsd: number;
+  totalSoldUsd: number;
+  transactions: import('./index').TokenTransaction[];
 }
 
 export interface SupportedChain {

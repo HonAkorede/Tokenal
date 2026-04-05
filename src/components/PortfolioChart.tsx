@@ -35,19 +35,12 @@ export default function PortfolioChart({ data }: Props) {
     <div className="glass rounded-2xl p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-semibold text-slate-200">Portfolio Value — 30d</h3>
-        {data.length >= 2 && (
-          <span
-            className={
-              isPositive
-                ? 'tag-gain'
-                : 'tag-loss'
-            }
-          >
+        {data.length >= 2 && data[0].value > 0 && (
+          <span className={isPositive ? 'tag-gain' : 'tag-loss'}>
             {isPositive ? '▲' : '▼'}{' '}
             {Math.abs(
               ((data[data.length - 1].value - data[0].value) / data[0].value) * 100
-            ).toFixed(1)}
-            %
+            ).toFixed(1)}%
           </span>
         )}
       </div>
@@ -71,8 +64,8 @@ export default function PortfolioChart({ data }: Props) {
             tick={{ fontSize: 10, fill: '#64748b' }}
             axisLine={false}
             tickLine={false}
-            tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
-            width={42}
+            tickFormatter={(v) => formatUsd(v, true)}
+            width={58}
           />
           <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'rgba(255,255,255,0.08)', strokeWidth: 1 }} />
           <Area

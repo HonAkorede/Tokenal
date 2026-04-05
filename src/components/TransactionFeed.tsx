@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, ExternalLink, Filter } from 'lucide-react';
 import type { TokenTransaction } from '../types';
-import { formatUsd, formatTimestamp, shortenAddress } from '../utils/format';
+import { formatTimestamp, shortenAddress } from '../utils/format';
+import { explorerTx } from '../utils/explorer';
 import clsx from 'clsx';
 
 interface Props {
@@ -80,17 +81,21 @@ export default function TransactionFeed({ transactions }: Props) {
               </div>
             </div>
 
-            {/* Value */}
+            {/* Value + chain */}
             <div className="text-right shrink-0">
               <div className="text-sm font-semibold text-white">
-                {tx.valueUsd > 0 ? formatUsd(tx.valueUsd) : `${parseFloat(tx.value).toLocaleString()} ${tx.tokenSymbol}`}
+                {parseFloat(parseFloat(tx.value).toFixed(6)).toLocaleString()} {tx.tokenSymbol}
               </div>
-              <div className="text-xs text-slate-600">{formatTimestamp(tx.timestamp)}</div>
+              <div className="text-xs text-slate-600 flex items-center justify-end gap-1.5">
+                {tx.chain && <span className="text-slate-500">{tx.chain}</span>}
+                <span>·</span>
+                {formatTimestamp(tx.timestamp)}
+              </div>
             </div>
 
             {/* Link */}
             <a
-              href={`https://etherscan.io/tx/${tx.hash}`}
+              href={explorerTx(tx.chain, tx.hash)}
               target="_blank"
               rel="noopener noreferrer"
               className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-600 hover:text-brand-400 p-1.5 rounded-lg hover:bg-white/5 shrink-0"
